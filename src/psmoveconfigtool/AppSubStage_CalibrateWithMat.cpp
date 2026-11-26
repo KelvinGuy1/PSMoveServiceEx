@@ -1138,7 +1138,9 @@ computeTrackerCameraPose(
 
 		//###HipsterSloth $TODO for some reason I need to invert the y points to get the correct tracker locations
         // I suspect this has something to do with how I am constructing the intrinsic matrix
-        cvImagePoints.push_back(cv::Point2f(screenPoint.x, trackerPixelDimensions.y - screenPoint.y));
+        //cvImagePoints.push_back(cv::Point2f(screenPoint.x, trackerPixelDimensions.y - screenPoint.y));
+        cvImagePoints.push_back(cv::Point2f(screenPoint.x, screenPoint.y));
+
     }
 
 	// Assume no distortion

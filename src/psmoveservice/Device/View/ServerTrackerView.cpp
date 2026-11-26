@@ -1406,6 +1406,12 @@ ServerTrackerView::computeProjectionForController(
     const CommonDeviceTrackingShape *tracking_shape,
     ControllerOpticalPoseEstimation *out_pose_estimate)
 {
+    float dbgWidth, dbgHeight;
+    getPixelDimensions(dbgWidth, dbgHeight);
+    SERVER_LOG_INFO("computeProjectionForController")
+    << "imagePoint (" << out_pose_estimate->projection.shape.ellipse.center.x
+    << ", " << out_pose_estimate->projection.shape.ellipse.center.y << ") "
+    << "frame (" << dbgWidth << "x" << dbgHeight << ")";
     bool bSuccess = true;
 
     // Get the HSV filter used to find the tracking blob
